@@ -1,24 +1,41 @@
 # Hugues Emmanuel Akounna — Portfolio
 
-Bilingual, buildless static portfolio. Hosting remains restricted to the owner account through Sites access controls.
+Bilingual (FR/EN) static portfolio, built by a small Python generator and published on Netlify (huguesp.netlify.app).
 
 ## Build and check
 
 ```sh
-python build.py
-python checks/check-site.py
+python3 build.py
+python3 checks/check-site.py
 node checks/check-interactions.cjs
 node --check assets/site.js
 ```
 
-`content.json` contains the project and writing content. `build.py` generates the 30 French and English pages into `dist/`. Shared CSS, JavaScript and the favicon live in `assets/`.
+## Where things live
 
-Project and writing pages distinguish research under review, exploratory work, field experience and editorial drafts. The thesis has no download or definitive empirical conclusions pending methodological validation.
+- `content.json`: all substantive content in French and English (services, case studies and research, experience, surveys, education, insights, tools).
+- `config/site.json`: name, contact email, LinkedIn, site origin and `indexable`. `SITE_EMAIL` and `SITE_ORIGIN` environment variables override it.
+- `build.py`: page templates and interface wording. It generates 46 pages, `_redirects`, `404.html`, `sitemap.xml` and `robots.txt` into `dist/`.
+- `assets/`: CSS (`style.css` base + `premium.css` theme), `site.js`, favicon, images (each illustration also exists in a smaller width for mobile).
+- `assets/cv/hugues-emmanuel-akounna-cv-fr.pdf` and `-en.pdf`: when these files exist, a "Download CV" button appears on the Experience and Profile pages.
 
-The contact composer prepares a `mailto:` draft in the visitor’s email application. It does not transmit form data to a server. If no email application opens, a prepared text is displayed for manual use.
+## Site structure
 
-Topic, format, query and sort filters are reflected in the URL and retained when switching languages. All pages and direct email links remain accessible without JavaScript.
+| Section | FR | EN |
+| --- | --- | --- |
+| Home | `/` | `/en/` |
+| Services and 5 service pages | `/services/…` | `/en/services/…` |
+| Work (case studies, research) | `/realisations/…` | `/en/work/…` |
+| Experience | `/experiences/` | `/en/experience/` |
+| Profile | `/profil/` | `/en/about/` |
+| Insights | `/analyses/…` | `/en/insights/…` |
+| Contact (Netlify Forms) | `/contact/` | `/en/contact/` |
 
-Checks cover routes, language counterparts, internal links, fragment targets, assets, form fields, search, sorting, URL state and email drafts. Browser visual QA was unavailable in the managed environment.
+Former addresses (`/apropos/`, `/projets/`, `/publications/`, `/expertises/`, `/ressources/` and their English versions) redirect permanently to the new pages.
 
-Do not change access to public without the owner’s explicit approval. `robots.txt` and `noindex` supplement the Sites access policy; they are not access controls.
+## Rules
+
+- Client assignments are anonymised unless the client has agreed in writing to be named.
+- Every content change is made in both languages in the same commit.
+- The site stays out of search engines (`indexable: false`, `noindex`, `robots.txt`) until the owner approves opening it. Setting `indexable` to `true` removes `noindex` and publishes the sitemap. These are not access controls: anyone with the link can open the site.
+- Contact messages arrive through Netlify Forms (form name `contact`); email notifications are set in the Netlify dashboard.

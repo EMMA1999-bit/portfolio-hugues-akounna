@@ -35,13 +35,15 @@
     }
     return next.pathname + next.search + next.hash;
   }
-  function prepareEmail(email, data, english) {
-    const subject = (english ? 'Collaboration enquiry — ' : 'Proposition de collaboration — ') + data.reason;
-    const body = (english ? 'Hello Hugues,\n\n' : 'Bonjour Hugues,\n\n') + data.message.trim() + '\n\n' +
-      data.name.trim() + (data.organisation.trim() ? '\n' + data.organisation.trim() : '');
-    return { subject, body, href: 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+  /* Initial state of the contact form from links such as ?profile=project&service=... */
+  function prefill(params, profiles, services, english) {
+    const profile = profiles.includes(params.get('profile')) ? params.get('profile') : profiles[0];
+    const service = services.includes(params.get('service')) ? params.get('service') : '';
+    const project = (params.get('project') || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
+    const message = project ? (english ? 'About: ' : 'Au sujet de : ') + project + '\n\n' : '';
+    return { profile, service, message };
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { fold, matches, order, readState, writeState, prepareEmail };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { fold, matches, order, readState, writeState, prefill };
   if (typeof document === 'undefined') return;
   document.documentElement.classList.add('js-enabled');
 
@@ -153,24 +155,18 @@
 
   const form = document.querySelector('#contact-form');
   if (form) {
-    const params = new URLSearchParams(location.search);
-    const context = (params.get('project') || params.get('service') || '').slice(0, 300);
-    if (context) {
-      form.elements.message.value = (english ? 'I would like to discuss: ' : 'Je souhaite échanger au sujet de : ') + context + '\n\n';
-      if (params.has('project')) form.elements.reason.value = 'research';
-      else if (/donn|data/i.test(context)) form.elements.reason.value = 'data';
-      else if (/suivi|monitor|report/i.test(context)) form.elements.reason.value = 'development';
-    }
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const reason = form.elements.reason.selectedOptions[0].textContent;
-      const data = { name: form.elements.name.value, organisation: form.elements.organisation.value, message: form.elements.message.value, reason };
-      const email = prepareEmail(form.dataset.email, data, english);
-      document.querySelector('#prepared-message').value = (english ? 'Subject: ' : 'Objet : ') + email.subject + '\n\n' + email.body;
-      document.querySelector('#email-fallback').hidden = false;
-      document.querySelector('#form-status').textContent = english ? 'Your draft is ready. Review it in your email application before sending.' : 'Votre brouillon est prêt. Relisez-le dans votre messagerie avant de l’envoyer.';
-      location.href = email.href;
+    const profiles = [...form.elements.profile.options].map(option => option.value);
+    const services = [...form.elements.service.options].map(option => option.value);
+    const start = prefill(new URLSearchParams(location.search), profiles, services, english);
+    form.elements.profile.value = start.profile;
+    form.elements.service.value = start.service;
+    if (start.message) form.elements.message.value = start.message;
+    const toggle = () => form.querySelectorAll('[data-show-for]').forEach(block => {
+      const shown = block.dataset.showFor === form.elements.profile.value;
+      block.hidden = !shown;
+      block.querySelectorAll('input,select').forEach(control => { control.disabled = !shown; });
     });
+    form.elements.profile.addEventListener('change', toggle);
+    toggle();
   }
 })();
