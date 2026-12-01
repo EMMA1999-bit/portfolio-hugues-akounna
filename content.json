@@ -1,9 +1,403 @@
 {
-  "PROJECTS": [
+  "POLES": [
+    {
+      "id": "etudes",
+      "title": "Études économiques et politiques publiques",
+      "title_en": "Economic studies and public policy",
+      "summary": "Études sectorielles, chaînes de valeur, coûts de production et analyse de politiques.",
+      "summary_en": "Sector studies, value chains, production costs and policy analysis.",
+      "service": "etudes-economiques",
+      "image": "agriculture"
+    },
+    {
+      "id": "donnees",
+      "title": "Données et économétrie",
+      "title_en": "Data and econometrics",
+      "summary": "Collecte, contrôle qualité, modélisation et restitution des résultats.",
+      "summary_en": "Data collection, quality control, modelling and reporting of results.",
+      "service": "analyse-econometrique",
+      "image": "desk"
+    },
+    {
+      "id": "suivi",
+      "title": "Suivi-évaluation",
+      "title_en": "Monitoring and evaluation",
+      "summary": "Indicateurs, enquêtes d’évaluation, suivi de projets et capitalisation.",
+      "summary_en": "Indicators, evaluation surveys, project monitoring and lessons learned.",
+      "service": "suivi-evaluation",
+      "image": "trade"
+    },
+    {
+      "id": "finance",
+      "title": "Finance et analyse économique",
+      "title_en": "Finance and economic analysis",
+      "summary": "Analyse budgétaire, rentabilité et développement financier.",
+      "summary_en": "Budget analysis, profitability and financial development.",
+      "service": "analyse-budgetaire",
+      "image": "desk"
+    }
+  ],
+  "SERVICES": [
+    {
+      "slug": "enquetes-collecte-donnees",
+      "slug_en": "surveys-data-collection",
+      "pole": "donnees",
+      "title": "Enquêtes et collecte de données",
+      "title_en": "Surveys and data collection",
+      "audience": "ONG, projets de développement, cabinets d’études, bailleurs",
+      "audience_en": "NGOs, development projects, consultancies, funders",
+      "problem": "Vous avez besoin de données de terrain fiables, collectées dans les délais et prêtes à être analysées.",
+      "problem_en": "You need reliable field data, collected on time and ready for analysis.",
+      "summary": "Du questionnaire numérisé à la base de données apurée, avec un contrôle qualité à chaque étape.",
+      "summary_en": "From a digital questionnaire to a clean dataset, with quality checks at every stage.",
+      "deliverables": [
+        "Questionnaire numérisé (KoboCollect, ODK ou Google Forms)",
+        "Appui au plan d’échantillonnage",
+        "Formation et suivi des enquêteurs",
+        "Base de données apurée et documentée",
+        "Note sur la qualité des données"
+      ],
+      "deliverables_en": [
+        "Digital questionnaire (KoboCollect, ODK or Google Forms)",
+        "Support with the sampling plan",
+        "Enumerator training and supervision",
+        "Clean, documented dataset",
+        "Data quality note"
+      ],
+      "steps": [
+        "Cadrer les objectifs, la population et les indicateurs",
+        "Numériser et tester le questionnaire, puis collecter",
+        "Apurer les données et remettre la base documentée"
+      ],
+      "steps_en": [
+        "Define the objectives, population and indicators",
+        "Digitise and test the questionnaire, then collect",
+        "Clean the data and deliver the documented dataset"
+      ],
+      "tools": [
+        "KoboCollect",
+        "ODK",
+        "Google Forms",
+        "Excel",
+        "Stata"
+      ],
+      "proof": "J’ai participé à des enquêtes pour l’INStaD, des ONG et des cabinets depuis 2021, et conduit une enquête auprès de 100 producteurs, de la numérisation du questionnaire à l’interprétation.",
+      "proof_en": "I have worked on surveys for INStaD, NGOs and consultancies since 2021, and led a survey of 100 producers, from digitising the questionnaire to interpreting the results.",
+      "cases": [
+        "referentiel-orange"
+      ]
+    },
+    {
+      "slug": "analyse-econometrique",
+      "slug_en": "econometric-analysis",
+      "pole": "donnees",
+      "title": "Analyse statistique et économétrique",
+      "title_en": "Statistical and econometric analysis",
+      "audience": "Chercheurs, institutions, cabinets d’études",
+      "audience_en": "Researchers, institutions, consultancies",
+      "problem": "Vous disposez de données, mais il faut les structurer, choisir la bonne méthode et interpréter les résultats correctement.",
+      "problem_en": "You have data, but it needs structuring, the right method and a careful interpretation of the results.",
+      "summary": "Statistiques descriptives, tests et modèles économétriques, avec des scripts reproductibles et une interprétation claire.",
+      "summary_en": "Descriptive statistics, tests and econometric models, with reproducible scripts and a clear interpretation.",
+      "deliverables": [
+        "Base structurée et documentée",
+        "Scripts Stata, EViews ou R commentés",
+        "Tableaux et graphiques prêts à publier",
+        "Note d’interprétation, avec les limites de l’analyse"
+      ],
+      "deliverables_en": [
+        "Structured, documented dataset",
+        "Commented Stata, EViews or R scripts",
+        "Publication-ready tables and charts",
+        "Interpretation note, including the limits of the analysis"
+      ],
+      "steps": [
+        "Préciser la question et vérifier les données",
+        "Estimer les modèles et réaliser les diagnostics",
+        "Restituer les résultats et leurs limites"
+      ],
+      "steps_en": [
+        "Clarify the question and check the data",
+        "Estimate the models and run the diagnostics",
+        "Report the findings and their limits"
+      ],
+      "tools": [
+        "Stata",
+        "EViews",
+        "R",
+        "Excel"
+      ],
+      "proof": "Mon mémoire de master, soutenu avec la mention Très bien, repose sur un panel de quinze pays de la CEDEAO de 2000 à 2023.",
+      "proof_en": "My master’s thesis, awarded the highest distinction (Très bien), uses a panel of fifteen ECOWAS countries from 2000 to 2023.",
+      "cases": [
+        "digitalisation-cedeao",
+        "finance-productivite"
+      ]
+    },
+    {
+      "slug": "etudes-economiques",
+      "slug_en": "economic-studies",
+      "pole": "etudes",
+      "title": "Études économiques et sectorielles",
+      "title_en": "Economic and sector studies",
+      "audience": "Organisations de producteurs, projets, entreprises, institutions",
+      "audience_en": "Producer organisations, projects, businesses, institutions",
+      "problem": "Vous devez connaître les coûts, la rentabilité ou le fonctionnement d’une filière avant de décider ou d’investir.",
+      "problem_en": "You need to understand the costs, profitability or workings of a value chain before deciding or investing.",
+      "summary": "Référentiels technico-économiques, analyses de chaînes de valeur et rapports d’étude fondés sur des données de terrain.",
+      "summary_en": "Cost-of-production benchmarks, value chain analyses and study reports grounded in field data.",
+      "deliverables": [
+        "Référentiel technico-économique (coûts, marges, rentabilité)",
+        "Analyse de chaîne de valeur",
+        "Rapport d’étude et synthèse",
+        "Présentation de restitution"
+      ],
+      "deliverables_en": [
+        "Cost-of-production benchmark (costs, margins, profitability)",
+        "Value chain analysis",
+        "Study report and summary",
+        "Presentation of findings"
+      ],
+      "steps": [
+        "Cadrer l’étude et la méthodologie",
+        "Collecter et analyser les données",
+        "Rédiger le rapport et restituer"
+      ],
+      "steps_en": [
+        "Scope the study and methodology",
+        "Collect and analyse the data",
+        "Write the report and present the findings"
+      ],
+      "tools": [
+        "KoboCollect",
+        "Stata",
+        "Excel",
+        "Word",
+        "PowerPoint"
+      ],
+      "proof": "J’ai contribué à plusieurs études pour un programme de développement des filières agricoles : référentiels technico-économiques et adaptation au changement climatique.",
+      "proof_en": "I contributed to several studies for an agricultural value chain programme, including cost-of-production benchmarks and climate adaptation.",
+      "cases": [
+        "referentiel-orange",
+        "irrigation-securite-alimentaire"
+      ]
+    },
+    {
+      "slug": "suivi-evaluation",
+      "slug_en": "monitoring-evaluation",
+      "pole": "suivi",
+      "title": "Suivi-évaluation de projets",
+      "title_en": "Project monitoring and evaluation",
+      "audience": "Projets de développement, ONG, ministères",
+      "audience_en": "Development projects, NGOs, government ministries",
+      "problem": "Vous devez suivre vos indicateurs, rendre compte aux partenaires et tirer les leçons de votre projet.",
+      "problem_en": "You need to track your indicators, report to partners and learn from your project.",
+      "summary": "Indicateurs, outils de suivi, enquêtes d’évaluation et capitalisation, pour piloter et rendre compte.",
+      "summary_en": "Indicators, monitoring tools, evaluation surveys and lessons learned, to manage and report.",
+      "deliverables": [
+        "Fiches indicateurs",
+        "Tableau de suivi",
+        "Rapport d’évaluation ou de capitalisation",
+        "Supports de restitution"
+      ],
+      "deliverables_en": [
+        "Indicator reference sheets",
+        "Monitoring table",
+        "Evaluation or lessons-learned report",
+        "Presentation materials"
+      ],
+      "steps": [
+        "Revoir le cadre de résultats et les indicateurs",
+        "Collecter et contrôler les données de suivi",
+        "Analyser, rédiger et restituer"
+      ],
+      "steps_en": [
+        "Review the results framework and indicators",
+        "Collect and check monitoring data",
+        "Analyse, write up and present"
+      ],
+      "tools": [
+        "KoboCollect",
+        "Excel",
+        "Stata",
+        "PowerPoint"
+      ],
+      "proof": "Assistant suivi-évaluation d’un projet de développement local en 2026, j’ai aussi participé à l’évaluation externe et à la capitalisation d’un programme agricole.",
+      "proof_en": "I worked as M&E assistant on a local development project in 2026 and took part in the external evaluation and lessons-learned exercise of an agricultural programme.",
+      "cases": [
+        "evaluation-capitalisation",
+        "indicateurs-agricoles"
+      ]
+    },
+    {
+      "slug": "analyse-budgetaire",
+      "slug_en": "budget-financial-analysis",
+      "pole": "finance",
+      "title": "Analyse budgétaire et financière",
+      "title_en": "Budget and financial analysis",
+      "audience": "Fédérations, associations, PME, projets",
+      "audience_en": "Federations, associations, SMEs, projects",
+      "problem": "Vous devez vérifier que votre budget sert vos priorités, ou présenter un plan chiffré crédible à des partenaires.",
+      "problem_en": "You need to check that your budget serves your priorities, or present a credible costed plan to partners.",
+      "summary": "Lecture des budgets et des plans stratégiques, répartition par objectif, ratios et graphiques.",
+      "summary_en": "Review of budgets and strategic plans, allocation by objective, ratios and charts.",
+      "deliverables": [
+        "Analyse de la répartition du budget par objectif et par résultat",
+        "Tableaux et graphiques",
+        "Note de constats et de recommandations"
+      ],
+      "deliverables_en": [
+        "Analysis of budget allocation by objective and result",
+        "Tables and charts",
+        "Findings and recommendations note"
+      ],
+      "steps": [
+        "Recevoir et structurer les documents budgétaires",
+        "Analyser la répartition et la cohérence",
+        "Présenter les constats"
+      ],
+      "steps_en": [
+        "Receive and structure the budget documents",
+        "Analyse allocation and consistency",
+        "Present the findings"
+      ],
+      "tools": [
+        "Excel",
+        "Word",
+        "PowerPoint"
+      ],
+      "proof": "J’ai analysé les budgets des plans stratégiques 2026-2030 de deux fédérations agricoles nationales.",
+      "proof_en": "I analysed the budgets of the 2026–2030 strategic plans of two national agricultural federations.",
+      "cases": [
+        "analyse-budgetaire-federations",
+        "finance-productivite"
+      ]
+    }
+  ],
+  "WORK": [
+    {
+      "slug": "referentiel-orange",
+      "slug_en": "orange-cost-benchmark",
+      "type": "case",
+      "pole": "etudes",
+      "service": "etudes-economiques",
+      "year": "2025",
+      "tags": [
+        "Économie",
+        "Agriculture",
+        "Données"
+      ],
+      "title": "Référentiel technico-économique de la production d’oranges",
+      "title_en": "Cost-of-production benchmark for orange farming",
+      "kind": "Étude de cas · mission de conseil",
+      "kind_en": "Case study · consulting assignment",
+      "frame": "Programme de développement des filières agricoles, Bénin · au sein d’Afrinova Consulting",
+      "frame_en": "Agricultural value chain programme, Benin · with Afrinova Consulting",
+      "summary": "Une enquête auprès de 100 producteurs et 25 acteurs institutionnels pour établir les coûts et les itinéraires techniques de la filière orange.",
+      "summary_en": "A survey of 100 producers and 25 institutional stakeholders to document costs and farming practices in the orange value chain.",
+      "context": "Le programme avait besoin d’un référentiel technico-économique de la production d’oranges : coûts, pratiques culturales et contraintes de la filière.",
+      "context_en": "The programme needed a cost-of-production benchmark for oranges, covering costs, farming practices and constraints in the value chain.",
+      "role": "J’ai conduit la collecte qualitative auprès de 25 acteurs institutionnels (entretiens, groupes de discussion) et l’enquête auprès de 100 producteurs d’oranges, de la numérisation du questionnaire jusqu’à l’interprétation des résultats.",
+      "role_en": "I led the qualitative fieldwork with 25 institutional stakeholders (interviews, focus groups) and the survey of 100 orange producers, from digitising the questionnaire to interpreting the results.",
+      "method": "Questionnaire sur KoboCollect, contrôle qualité des données pour trois segments d’acteurs (producteurs, pépiniéristes, transformateurs), analyse statistique avec tableaux croisés et corrélations.",
+      "method_en": "KoboCollect questionnaire, data quality checks across three groups of actors (producers, nursery operators, processors), statistical analysis with cross-tabulations and correlations.",
+      "deliverables": [
+        "Bases de données apurées",
+        "Rapport d’analyse sous Word",
+        "Présentation de l’itinéraire technique de l’orange"
+      ],
+      "deliverables_en": [
+        "Clean datasets",
+        "Analysis report in Word",
+        "Presentation of the orange farming practices"
+      ],
+      "result": "",
+      "result_en": "",
+      "status": "Mission réalisée de mai à juillet 2025. Le client n’est pas nommé et les livrables ne sont pas publiés, par confidentialité.",
+      "status_en": "Assignment completed between May and July 2025. The client is not named and deliverables are not published, for confidentiality."
+    },
+    {
+      "slug": "analyse-budgetaire-federations",
+      "slug_en": "federation-budget-analysis",
+      "type": "case",
+      "pole": "finance",
+      "service": "analyse-budgetaire",
+      "year": "2026",
+      "tags": [
+        "Finance",
+        "Agriculture",
+        "Développement"
+      ],
+      "title": "Analyse budgétaire des plans stratégiques de deux fédérations agricoles",
+      "title_en": "Budget analysis of two agricultural federations’ strategic plans",
+      "kind": "Étude de cas · mission de conseil",
+      "kind_en": "Case study · consulting assignment",
+      "frame": "Deux fédérations nationales de producteurs, Bénin · au sein d’Afrinova Consulting",
+      "frame_en": "Two national producer federations, Benin · with Afrinova Consulting",
+      "summary": "La lecture des budgets 2026-2030 par objectif stratégique et par résultat attendu, présentée en tableaux et graphiques.",
+      "summary_en": "A review of the 2026–2030 budgets by strategic objective and expected result, presented in tables and charts.",
+      "context": "Les deux fédérations avaient adopté des plans stratégiques 2026-2030. Il fallait vérifier la répartition de leurs budgets entre les objectifs et les résultats attendus.",
+      "context_en": "Both federations had adopted 2026–2030 strategic plans. The task was to check how their budgets were spread across objectives and expected results.",
+      "role": "J’ai réalisé l’analyse budgétaire des deux plans et préparé les documents de restitution.",
+      "role_en": "I carried out the budget analysis of both plans and prepared the reporting documents.",
+      "method": "Analyse proportionnelle des budgets par objectif stratégique et par résultat attendu, mise en forme en tableaux et graphiques.",
+      "method_en": "Proportional analysis of the budgets by strategic objective and expected result, presented in tables and charts.",
+      "deliverables": [
+        "Documents d’analyse sous Word, avec code couleur",
+        "Graphiques de répartition budgétaire"
+      ],
+      "deliverables_en": [
+        "Colour-coded analysis documents in Word",
+        "Charts of budget allocation"
+      ],
+      "result": "",
+      "result_en": "",
+      "status": "Mission réalisée au sein d’Afrinova Consulting. Les fédérations ne sont pas nommées, par confidentialité.",
+      "status_en": "Assignment carried out with Afrinova Consulting. The federations are not named, for confidentiality."
+    },
+    {
+      "slug": "evaluation-capitalisation",
+      "slug_en": "evaluation-lessons-learned",
+      "type": "case",
+      "pole": "suivi",
+      "service": "suivi-evaluation",
+      "year": "2026",
+      "tags": [
+        "Développement",
+        "Agriculture",
+        "Données"
+      ],
+      "title": "Évaluation externe et capitalisation d’un programme de filières agricoles",
+      "title_en": "External evaluation and lessons learned from an agricultural value chain programme",
+      "kind": "Étude de cas · mission de conseil",
+      "kind_en": "Case study · consulting assignment",
+      "frame": "Programme de développement des filières agricoles, Bénin · au sein d’Afrinova Consulting",
+      "frame_en": "Agricultural value chain programme, Benin · with Afrinova Consulting",
+      "summary": "Une évaluation de terrain auprès des producteurs d’agrumes, des pépiniéristes et des pisciculteurs de la zone du Zou.",
+      "summary_en": "A field evaluation with citrus growers, nursery operators and fish farmers in the Zou area.",
+      "context": "En fin de phase, le programme a commandé une évaluation externe et un travail de capitalisation de ses résultats.",
+      "context_en": "At the end of its phase, the programme commissioned an external evaluation and a lessons-learned exercise.",
+      "role": "J’ai participé à l’évaluation de terrain et à la rédaction du rapport couvrant les producteurs d’agrumes, les pépiniéristes et les pisciculteurs de la zone du Zou.",
+      "role_en": "I took part in the field evaluation and in writing the report covering citrus growers, nursery operators and fish farmers in the Zou area.",
+      "method": "Collecte de terrain auprès des bénéficiaires, analyse des données et rédaction du rapport d’évaluation.",
+      "method_en": "Fieldwork with beneficiaries, data analysis and drafting of the evaluation report.",
+      "deliverables": [
+        "Rapport d’évaluation de terrain"
+      ],
+      "deliverables_en": [
+        "Field evaluation report"
+      ],
+      "result": "",
+      "result_en": "",
+      "status": "Mission réalisée en mai et juin 2026. Le client n’est pas nommé, par confidentialité.",
+      "status_en": "Assignment completed in May and June 2026. The client is not named, for confidentiality."
+    },
     {
       "slug": "digitalisation-cedeao",
-      "kind": "Recherche · mémoire de master",
-      "kind_en": "Research · master’s thesis",
+      "slug_en": "digitalisation-ecowas",
+      "type": "research",
+      "pole": "donnees",
+      "service": "analyse-econometrique",
       "year": "2026",
       "tags": [
         "Économie",
@@ -13,21 +407,39 @@
       ],
       "title": "Digitalisation et transformation structurelle des économies de la CEDEAO",
       "title_en": "Digitalisation and structural transformation in ECOWAS economies",
-      "summary": "Dans mon mémoire, j’étudie si les usages numériques s’accompagnent d’une industrialisation et d’une diversification des exportations. L’analyse porte sur quinze pays de la CEDEAO, de 2000 à 2023.",
-      "summary_en": "My thesis examines whether digital adoption is associated with industrialisation and more diversified exports. It covers fifteen ECOWAS countries from 2000 to 2023.",
-      "context": "J’examine la part de la valeur ajoutée industrielle et la diversification des exportations. Ces deux mesures me permettent d’étudier l’évolution de la production à mesure que les TIC se diffusent dans les pays de la CEDEAO.",
-      "context_en": "I examine industry’s share of value added and export diversification. These two measures let me study changes in production as ICT use spreads across ECOWAS countries.",
-      "method": "Je travaille sur un panel de quinze pays de la CEDEAO, de 2000 à 2023. Je construis les indicateurs et vérifie les valeurs manquantes ainsi que les ruptures de série. Les diagnostics et les estimations sont réalisés sous Stata. La spécification est encore en cours de vérification.",
-      "method_en": "I use a panel of fifteen ECOWAS countries from 2000 to 2023. I construct the indicators and check for missing observations and breaks in the series. Diagnostics and estimates are run in Stata. The specification is still being reviewed.",
-      "finding": "Les estimations du lien entre les TIC, la part industrielle et la diversification des exportations sont en cours de révision, avec leurs tests de robustesse. Je préciserai les conclusions après validation de la méthode. Les associations observées ne permettent pas, à elles seules, d’établir un effet causal.",
-      "finding_en": "Estimates of the relationship between ICT use, industry’s share and export diversification are under review, along with their robustness checks. I will report conclusions once the method has been validated. Observed associations alone do not establish a causal effect.",
-      "status": "Le mémoire de master est en révision. Le manuscrit et les résultats définitifs ne sont pas encore diffusés. Vous trouverez ici la question de recherche et la démarche suivie.",
-      "status_en": "The master’s thesis is under review. The manuscript and final findings are not yet available. This overview explains the research question and the approach."
+      "kind": "Recherche · mémoire de master",
+      "kind_en": "Research · master’s thesis",
+      "frame": "Master 2 MEAPD, Université d’Abomey-Calavi · mention Très bien",
+      "frame_en": "Master’s in Applied Economics and Development Policy, University of Abomey-Calavi · highest distinction",
+      "summary": "Les usages numériques s’accompagnent-ils d’une industrialisation et d’une diversification des exportations ? Un panel de quinze pays de la CEDEAO, de 2000 à 2023.",
+      "summary_en": "Is digital adoption associated with industrialisation and more diversified exports? A panel of fifteen ECOWAS countries, 2000–2023.",
+      "context": "J’ai étudié deux dimensions de la transformation structurelle : la part de la valeur ajoutée industrielle et la diversification des exportations, à mesure que les TIC se diffusent dans les pays de la CEDEAO.",
+      "context_en": "I studied two dimensions of structural transformation, industry’s share of value added and export diversification, as ICT use spreads across ECOWAS countries.",
+      "role": "Travail de recherche individuel : construction de la base, choix des méthodes, estimations, rédaction et soutenance.",
+      "role_en": "Individual research: building the dataset, choosing the methods, running the estimates, writing and defending the thesis.",
+      "method": "Panel de quinze pays de 2000 à 2023, indicateurs WDI de la Banque mondiale et indicateur de diversification des exportations. Contrôle des valeurs manquantes et des ruptures de série, diagnostics et estimations sous Stata.",
+      "method_en": "Panel of fifteen countries from 2000 to 2023, World Bank WDI indicators and an export diversification indicator. Checks for missing values and series breaks, diagnostics and estimates in Stata.",
+      "deliverables": [
+        "Mémoire de master",
+        "Base de données de panel",
+        "Scripts d’estimation"
+      ],
+      "deliverables_en": [
+        "Master’s thesis",
+        "Panel dataset",
+        "Estimation scripts"
+      ],
+      "result": "Mémoire soutenu le 14 novembre 2026 avec la mention Très bien.",
+      "result_en": "Thesis defended on 14 November 2026 with the highest distinction (Très bien).",
+      "status": "Les résultats détaillés seront présentés ici dès que leur diffusion sera validée.",
+      "status_en": "Detailed findings will be presented here once their release has been approved."
     },
     {
       "slug": "finance-productivite",
-      "kind": "Projet de recherche",
-      "kind_en": "Research project",
+      "slug_en": "finance-productivity",
+      "type": "research",
+      "pole": "finance",
+      "service": "analyse-econometrique",
       "year": "2026",
       "tags": [
         "Économie",
@@ -36,102 +448,308 @@
       ],
       "title": "Développement financier et productivité sectorielle en Afrique de l’Ouest",
       "title_en": "Financial development and sector productivity in West Africa",
-      "summary": "Ce projet explore les relations entre l’intermédiation financière et la productivité dans l’agriculture, l’industrie et les services.",
-      "summary_en": "This project explores the relationship between financial intermediation and productivity in agriculture, industry and services.",
-      "context": "Avant mon mémoire actuel, j’ai travaillé sur le développement financier en Afrique de l’Ouest. Je cherchais à comprendre pourquoi les secteurs répondent différemment à l’approfondissement financier.",
-      "context_en": "Before my current thesis, I worked on financial development in West Africa. I wanted to understand why sectors respond differently to financial deepening.",
-      "method": "J’ai construit un panel de pays et des indicateurs sectoriels, puis réalisé les estimations sous Stata. J’ai vérifié les propriétés des données avant d’interpréter les coefficients.",
-      "method_en": "I built a country panel and sector indicators, then ran the estimates in Stata. I checked the properties of the data before interpreting the coefficients.",
-      "finding": "Les spécifications et les résultats restent exploratoires. Ce travail n’a pas le statut d’une étude publiée et ses conclusions ne sont pas définitives.",
-      "finding_en": "The specifications and findings remain exploratory. This work is not a published study, and its conclusions are not final.",
-      "status": "Projet de recherche antérieur au mémoire actuel. Cette présentation en résume la méthode.",
-      "status_en": "A research project that preceded my current thesis. This overview summarises its method."
+      "kind": "Recherche · projet exploratoire",
+      "kind_en": "Research · exploratory project",
+      "frame": "Projet de recherche personnel",
+      "frame_en": "Personal research project",
+      "summary": "Les secteurs agricole, industriel et des services répondent-ils de la même façon à l’approfondissement financier ?",
+      "summary_en": "Do agriculture, industry and services respond in the same way to financial deepening?",
+      "context": "Je cherchais à comprendre pourquoi les secteurs répondent différemment au développement financier en Afrique de l’Ouest.",
+      "context_en": "I wanted to understand why sectors respond differently to financial development in West Africa.",
+      "role": "Travail de recherche individuel.",
+      "role_en": "Individual research.",
+      "method": "Panel de pays et indicateurs sectoriels, estimations sous Stata, vérification des propriétés des données avant l’interprétation des coefficients.",
+      "method_en": "Country panel and sector indicators, estimates in Stata, checks of the data properties before interpreting the coefficients.",
+      "deliverables": [
+        "Base de données de panel",
+        "Estimations exploratoires"
+      ],
+      "deliverables_en": [
+        "Panel dataset",
+        "Exploratory estimates"
+      ],
+      "result": "Les spécifications et les résultats restent exploratoires.",
+      "result_en": "The specifications and findings remain exploratory.",
+      "status": "Travail non publié ; ses conclusions ne sont pas définitives.",
+      "status_en": "Unpublished work; its conclusions are not final."
     },
     {
       "slug": "irrigation-securite-alimentaire",
-      "kind": "Mémoire de licence",
-      "kind_en": "Undergraduate dissertation",
+      "slug_en": "irrigation-food-security",
+      "type": "research",
+      "pole": "etudes",
+      "service": "etudes-economiques",
       "year": "2023",
       "tags": [
         "Agriculture",
         "Développement",
         "Données"
       ],
-      "title": "Irrigation et sécurité alimentaire des maraîchers",
-      "title_en": "Irrigation and food security among market gardeners",
-      "summary": "Mon mémoire de licence porte sur les conditions de production des maraîchers et leur sécurité alimentaire.",
-      "summary_en": "My undergraduate dissertation examines market gardeners’ production conditions and food security.",
-      "context": "L’accès à l’eau influence la régularité des productions maraîchères et la sécurité alimentaire des exploitants. C’est cette question que j’ai étudiée dans mon mémoire de licence.",
-      "context_en": "Access to water affects the stability of market gardening output and growers’ food security. I studied this question in my undergraduate dissertation.",
-      "method": "J’ai réalisé une enquête et une analyse économétrique pour mon mémoire de licence en économie et gestion des exploitations agricoles.",
-      "method_en": "I conducted a survey and econometric analysis for my undergraduate dissertation in agricultural economics and farm management.",
-      "finding": "Les résultats chiffrés attendent une vérification dans le manuscrit avant d’être mis en ligne. Cette présentation porte sur le sujet et la méthode.",
-      "finding_en": "Numerical findings need to be checked against the dissertation before they are shared online. This overview covers the topic and method.",
-      "status": "Mémoire de licence réalisé en 2023.",
-      "status_en": "Undergraduate dissertation completed in 2023."
+      "title": "Irrigation et sécurité alimentaire des producteurs maraîchers au Bénin",
+      "title_en": "Irrigation and food security among market gardeners in Benin",
+      "kind": "Recherche · mémoire de licence",
+      "kind_en": "Research · undergraduate dissertation",
+      "frame": "Licence, Université d’Abomey-Calavi · mention Assez bien",
+      "frame_en": "Bachelor’s degree, University of Abomey-Calavi",
+      "summary": "L’accès à l’eau et les conditions de production des maraîchers influencent-ils leur sécurité alimentaire ?",
+      "summary_en": "Do water access and production conditions affect market gardeners’ food security?",
+      "context": "L’accès à l’eau influence la régularité des productions maraîchères et la sécurité alimentaire des exploitants.",
+      "context_en": "Access to water affects the stability of market garden output and growers’ food security.",
+      "role": "Travail de recherche individuel, réalisé pendant mon stage au SESSEC de la DDAEP Zou.",
+      "role_en": "Individual research, carried out during my internship at SESSEC, DDAEP Zou.",
+      "method": "Enquête auprès des producteurs et analyse économétrique.",
+      "method_en": "Producer survey and econometric analysis.",
+      "deliverables": [
+        "Mémoire de licence",
+        "Base de données d’enquête"
+      ],
+      "deliverables_en": [
+        "Undergraduate dissertation",
+        "Survey dataset"
+      ],
+      "result": "Mémoire soutenu en 2023.",
+      "result_en": "Dissertation defended in 2023.",
+      "status": "Les résultats chiffrés seront ajoutés après vérification dans le manuscrit.",
+      "status_en": "Numerical findings will be added after checking them against the manuscript."
     },
     {
       "slug": "indicateurs-agricoles",
-      "kind": "Expérience de terrain",
-      "kind_en": "Field experience",
+      "slug_en": "agricultural-indicators",
+      "type": "case",
+      "pole": "suivi",
+      "service": "suivi-evaluation",
       "year": "2023",
       "tags": [
         "Agriculture",
         "Données",
         "Développement"
       ],
-      "title": "Données et suivi des indicateurs agricoles au Bénin",
-      "title_en": "Agricultural data and indicator monitoring in Benin",
-      "summary": "Lors de mon stage au SESSEC de la DDAEP Zou, j’ai participé à la collecte et au traitement des données agricoles, ainsi qu’au reporting pour le suivi sectoriel.",
-      "summary_en": "During my internship at SESSEC, DDAEP Zou, I contributed to agricultural data collection and processing, and to reporting for sector monitoring.",
+      "title": "Statistiques agricoles et suivi des indicateurs au Bénin",
+      "title_en": "Agricultural statistics and indicator monitoring in Benin",
+      "kind": "Étude de cas · stage",
+      "kind_en": "Case study · internship",
+      "frame": "SESSEC, Direction départementale de l’agriculture (DDAEP) du Zou",
+      "frame_en": "SESSEC, Departmental Directorate of Agriculture (DDAEP), Zou",
+      "summary": "La collecte, le traitement et le reporting des statistiques agricoles pour le suivi du secteur.",
+      "summary_en": "Collecting, processing and reporting agricultural statistics to monitor the sector.",
       "context": "Les équipes techniques ont besoin de données vérifiées et documentées, présentées dans un format qu’elles peuvent utiliser pour suivre le secteur agricole.",
       "context_en": "Technical teams need checked, documented data in a format they can use to monitor the agricultural sector.",
-      "method": "J’ai participé aux opérations de collecte et de traitement des statistiques agricoles. J’ai aussi contribué au suivi des indicateurs et à la préparation de supports de reporting.",
-      "method_en": "I took part in agricultural statistics collection and processing. I also contributed to indicator monitoring and reporting materials.",
-      "finding": "Ce stage m’a appris à mieux contrôler les données et à présenter les indicateurs dans des supports de suivi. Les données internes de la structure ne sont pas publiées sur ce site.",
-      "finding_en": "The internship helped me improve my data checks and present indicators in monitoring materials. The organisation’s internal data are not published on this site.",
-      "status": "Stage au SESSEC de la DDAEP Zou en 2023.",
-      "status_en": "Internship at SESSEC, DDAEP Zou, in 2023."
+      "role": "J’ai participé aux opérations de collecte et de traitement des statistiques agricoles, au suivi des indicateurs et à la préparation des supports de reporting.",
+      "role_en": "I took part in collecting and processing agricultural statistics, monitoring indicators and preparing reporting materials.",
+      "method": "Collecte de terrain, saisie et contrôle des données, mise à jour des indicateurs.",
+      "method_en": "Fieldwork, data entry and checks, indicator updates.",
+      "deliverables": [
+        "Données traitées",
+        "Supports de suivi des indicateurs"
+      ],
+      "deliverables_en": [
+        "Processed data",
+        "Indicator monitoring materials"
+      ],
+      "result": "Ce stage m’a appris à contrôler les données et à présenter les indicateurs dans des supports de suivi.",
+      "result_en": "The internship taught me to check data and present indicators in monitoring materials.",
+      "status": "Stage de décembre 2022 à mars 2023. Les données internes de la structure ne sont pas publiées.",
+      "status_en": "Internship from December 2022 to March 2023. The organisation’s internal data are not published."
+    }
+  ],
+  "EXPERIENCES": [
+    {
+      "period": "Févr. – août 2026",
+      "period_en": "Feb – Aug 2026",
+      "title": "Assistant suivi-évaluation",
+      "title_en": "Monitoring and evaluation assistant",
+      "org": "Projet de développement local · Ministère du Plan et du Développement",
+      "org_en": "Local development project · Ministry of Planning and Development",
+      "place": "",
+      "points": [],
+      "points_en": [],
+      "cases": []
+    },
+    {
+      "period": "2024 – 2026",
+      "period_en": "2024 – 2026",
+      "title": "Chargé d’études économiques junior",
+      "title_en": "Junior economic analyst",
+      "org": "Afrinova Consulting",
+      "org_en": "Afrinova Consulting",
+      "place": "",
+      "points": [
+        "Études pour un programme de développement des filières agricoles : référentiels technico-économiques (orange, larves de mouche soldat noire), adaptation de la filière agrumes au changement climatique, évaluation externe et capitalisation.",
+        "Collecte qualitative auprès de 25 acteurs institutionnels et enquête auprès de 100 producteurs d’oranges, du questionnaire numérisé à l’interprétation.",
+        "Contrôle qualité de bases KoboCollect, analyses statistiques, rapports, et analyse budgétaire des plans stratégiques 2026-2030 de deux fédérations agricoles."
+      ],
+      "points_en": [
+        "Studies for an agricultural value chain programme: cost-of-production benchmarks (oranges, black soldier fly larvae), climate adaptation in the citrus sector, external evaluation and lessons learned.",
+        "Qualitative fieldwork with 25 institutional stakeholders and a survey of 100 orange producers, from digital questionnaire to interpretation.",
+        "Quality control of KoboCollect datasets, statistical analysis, reports, and budget analysis of two agricultural federations’ 2026–2030 strategic plans."
+      ],
+      "cases": [
+        "referentiel-orange",
+        "analyse-budgetaire-federations",
+        "evaluation-capitalisation"
+      ]
+    },
+    {
+      "period": "Juin – déc. 2025",
+      "period_en": "Jun – Dec 2025",
+      "title": "Stagiaire analyste de données",
+      "title_en": "Data analyst intern",
+      "org": "Cabinet d’études économiques",
+      "org_en": "Economic consultancy",
+      "place": "Cotonou",
+      "points": [],
+      "points_en": [],
+      "cases": []
+    },
+    {
+      "period": "Mars – août 2025",
+      "period_en": "Mar – Aug 2025",
+      "title": "Stagiaire",
+      "title_en": "Intern",
+      "org": "Ministère du Plan et du Développement · Département des opérations du secteur public",
+      "org_en": "Ministry of Planning and Development · Public Sector Operations Department",
+      "place": "",
+      "points": [],
+      "points_en": [],
+      "cases": []
+    },
+    {
+      "period": "Déc. 2022 – mars 2023",
+      "period_en": "Dec 2022 – Mar 2023",
+      "title": "Stagiaire en statistiques agricoles",
+      "title_en": "Agricultural statistics intern",
+      "org": "SESSEC · DDAEP du Zou",
+      "org_en": "SESSEC · DDAEP Zou",
+      "place": "",
+      "points": [
+        "Collecte et traitement des statistiques agricoles, suivi des indicateurs et supports de reporting."
+      ],
+      "points_en": [
+        "Collected and processed agricultural statistics, monitored indicators and prepared reporting materials."
+      ],
+      "cases": [
+        "indicateurs-agricoles"
+      ]
+    }
+  ],
+  "SURVEYS": [
+    {
+      "period": "Sept. – oct. 2023",
+      "period_en": "Sep – Oct 2023",
+      "role": "Agent enquêteur",
+      "role_en": "Enumerator",
+      "org": "Cabinet CEED",
+      "what": "Évaluation du PAPSFRA, Zou",
+      "what_en": "PAPSFRA evaluation, Zou"
+    },
+    {
+      "period": "Mai 2023",
+      "period_en": "May 2023",
+      "role": "Agent enquêteur",
+      "role_en": "Enumerator",
+      "org": "DEDRAS-ONG",
+      "what": "Santé communautaire, Allada-Toffo-Zè",
+      "what_en": "Community health, Allada-Toffo-Zè"
+    },
+    {
+      "period": "Mai 2022",
+      "period_en": "May 2022",
+      "role": "Agent recenseur",
+      "role_en": "Census enumerator",
+      "org": "ONG RACINES",
+      "what": "Projet SWEDD, Ouidah",
+      "what_en": "SWEDD project, Ouidah"
+    },
+    {
+      "period": "Déc. 2021",
+      "period_en": "Dec 2021",
+      "role": "Agent énumérateur",
+      "role_en": "Enumerator",
+      "org": "INStaD",
+      "what": "Enquête AGVSAN, Zou",
+      "what_en": "AGVSAN food security survey, Zou"
+    }
+  ],
+  "ENGAGEMENT": [
+    {
+      "title": "Point focal",
+      "title_en": "Focal point",
+      "org": "APESSA ONG",
+      "what": "Éducation et santé des jeunes au Bénin",
+      "what_en": "Youth education and health in Benin"
+    },
+    {
+      "title": "Commissaire aux comptes, depuis 2024",
+      "title_en": "Auditor, since 2024",
+      "org": "Youth4Climate",
+      "what": "Engagement des jeunes pour le climat",
+      "what_en": "Youth climate action"
+    }
+  ],
+  "EDUCATION": [
+    {
+      "year": "2026",
+      "title": "Master 2 · Économie appliquée et politiques de développement (MEAPD)",
+      "title_en": "Master’s degree · Applied Economics and Development Policy (MEAPD)",
+      "school": "Université d’Abomey-Calavi, FASEG",
+      "school_en": "University of Abomey-Calavi, FASEG",
+      "detail": "Mention Très bien · mémoire soutenu le 14 novembre 2026 : « Digitalisation et transformation structurelle des économies de la CEDEAO ».",
+      "detail_en": "Highest distinction (Très bien) · thesis defended on 14 November 2026: “Digitalisation and structural transformation in ECOWAS economies”.",
+      "work": "digitalisation-cedeao"
+    },
+    {
+      "year": "2023",
+      "title": "Licence · Économie et gestion des exploitations agricoles",
+      "title_en": "Bachelor’s degree · Agricultural Economics and Farm Management",
+      "school": "Université d’Abomey-Calavi",
+      "school_en": "University of Abomey-Calavi",
+      "detail": "Mention Assez bien · mémoire : « Irrigation et sécurité alimentaire des producteurs maraîchers au Bénin ».",
+      "detail_en": "With honours (Assez bien) · dissertation: “Irrigation and food security among market gardeners in Benin”.",
+      "work": "irrigation-securite-alimentaire"
     }
   ],
   "INSIGHTS": [
     {
       "slug": "numerique-transformation",
+      "slug_en": "digital-structural-change",
       "year": "2026",
+      "format": "research",
       "tags": [
         "Économie",
         "Développement",
         "Numérique"
       ],
-      "kind": "Note de recherche · manuscrit en révision",
-      "kind_en": "Research note · manuscript under review",
+      "kind": "Résumé de recherche",
+      "kind_en": "Research summary",
       "title": "Numérique et transformation structurelle : la question de mon mémoire sur la CEDEAO",
       "title_en": "Digital adoption and structural change: my ECOWAS thesis question",
-      "summary": "Dans mon mémoire, je cherche à savoir si la diffusion des TIC s’accompagne de changements dans la production et les exportations.",
+      "summary": "Mon mémoire cherche à savoir si la diffusion des TIC s’accompagne de changements dans la production et les exportations.",
       "summary_en": "My thesis asks whether wider ICT use is associated with changes in production and exports.",
       "paragraphs": [
         "Internet et la téléphonie mobile changent l’accès à l’information, les échanges et l’organisation des activités. Je m’intéresse à ce qui se passe à l’échelle d’une économie : ces usages s’accompagnent-ils d’une évolution de la structure productive ?",
         "Pour l’étudier, mon mémoire suit quinze pays de la CEDEAO de 2000 à 2023. Je retiens deux mesures : la part de la valeur ajoutée industrielle et la diversification des exportations. Leur définition doit permettre de comparer les pays et les années.",
-        "Je distingue les niveaux des parts et je vérifie les valeurs manquantes ainsi que les ruptures de série. L’analyse doit aussi tenir compte des chocs que les pays partagent et des différences entre leurs trajectoires.",
-        "La méthode et les estimations sont encore en révision. Je n’en tire donc pas de conclusion empirique définitive dans cette note. Les résultats seront interprétés avec leurs diagnostics, leurs limites et leurs tests de robustesse."
+        "Je distingue les niveaux des parts et je vérifie les valeurs manquantes ainsi que les ruptures de série. L’analyse tient aussi compte des chocs que les pays partagent et des différences entre leurs trajectoires.",
+        "Le mémoire a été soutenu le 14 novembre 2026 avec la mention Très bien. Les résultats détaillés seront présentés dans une prochaine note, avec leurs diagnostics, leurs limites et leurs tests de robustesse."
       ],
       "paragraphs_en": [
         "Internet and mobile phones change access to information, exchange and the way activities are organised. I am interested in what happens at the economy level: are these uses associated with changes in the structure of production?",
         "My thesis follows fifteen ECOWAS countries from 2000 to 2023. I use two measures: industry’s share of value added and export diversification. Their definitions need to allow comparisons between countries and years.",
-        "I distinguish levels from shares and check for missing observations and breaks in the series. The analysis also needs to account for shocks that countries share and differences in their trajectories.",
-        "The method and estimates are still under review, so I do not draw a final empirical conclusion in this note. Findings will be interpreted alongside their diagnostics, limitations and robustness checks."
+        "I distinguish levels from shares and check for missing observations and breaks in the series. The analysis also accounts for shocks that countries share and differences in their trajectories.",
+        "The thesis was defended on 14 November 2026 with the highest distinction. Detailed findings will be presented in a later note, alongside their diagnostics, limitations and robustness checks."
       ],
-      "source": "Note issue d’un mémoire en révision. Les données comprennent les indicateurs WDI de la Banque mondiale et l’indicateur de diversification des exportations utilisé dans le manuscrit. Cette note n’est pas un article scientifique publié.",
-      "source_en": "A note from a thesis under review. The data include World Bank WDI indicators and the export diversification indicator used in the manuscript. This is not a published academic article."
+      "source": "Note tirée de mon mémoire de master. Les données comprennent les indicateurs WDI de la Banque mondiale et un indicateur de diversification des exportations.",
+      "source_en": "A note drawn from my master’s thesis. The data include World Bank WDI indicators and an export diversification indicator."
     },
     {
       "slug": "donnees-politiques",
+      "slug_en": "reading-indicators",
       "year": "2026",
+      "format": "method",
       "tags": [
         "Données",
         "Développement"
       ],
-      "kind": "Note de méthode",
+      "kind": "Fiche méthode",
       "kind_en": "Methods note",
       "title": "Comment lire un indicateur avant de l’utiliser dans une décision",
       "title_en": "How to read an indicator before using it in a decision",
@@ -147,36 +765,69 @@
         "When comparing countries or periods, I check units, missing observations and breaks in the series. I also look at differences between countries, which a regional average can hide.",
         "Causality needs a separate check. A correlation alone does not establish a cause. When presenting findings for a policy decision, I explain the analysis assumptions and limitations, along with the checks that still need to be done."
       ],
-      "source": "Note de méthode originale. Elle ne présente pas de nouveau résultat empirique.",
+      "source": "Fiche méthode originale. Elle ne présente pas de nouveau résultat empirique.",
       "source_en": "An original methods note. It contains no new empirical finding."
     },
     {
       "slug": "ia-recherche",
+      "slug_en": "ai-in-research",
       "year": "2026",
+      "format": "method",
       "tags": [
         "IA",
         "Données"
       ],
-      "kind": "Note de pratique · brouillon éditorial",
-      "kind_en": "Practice note · editorial draft",
-      "title": "Comment j’utilise l’IA dans un travail de recherche",
-      "title_en": "How I use AI in research",
-      "summary": "L’IA peut aider à préparer un travail de recherche. Les sources, le code et les résultats demandent ensuite une vérification.",
-      "summary_en": "AI can help prepare research work. Sources, code and findings then need to be checked.",
+      "kind": "Fiche méthode",
+      "kind_en": "Methods note",
+      "title": "Comment j’utilise l’IA dans un travail d’analyse",
+      "title_en": "How I use AI in analytical work",
+      "summary": "L’IA peut aider à préparer un travail d’analyse. Les sources, le code et les résultats demandent ensuite une vérification.",
+      "summary_en": "AI can help prepare analytical work. Sources, code and findings then need to be checked.",
       "paragraphs": [
         "Je trouve l’IA utile pour des tâches précises : reformuler une question, organiser une revue de littérature ou préparer un plan de code. Elle peut aussi aider à clarifier une explication. La réponse dépend du contexte et des documents qu’on lui donne.",
         "Quand l’IA propose une source, je la considère comme une piste. Je dois retrouver le document original, vérifier ses auteurs et sa date, puis lire le passage qui soutient l’argument. Une référence qui semble plausible peut être fausse.",
-        "Pour l’analyse, le script doit être exécuté et contrôlé. Le chercheur reste responsable des unités, du traitement des valeurs manquantes, de la construction des variables et du choix du modèle. Une explication convaincante ne suffit pas à valider un coefficient.",
-        "Je garde donc une trace des décisions prises, du code utilisé et des limites rencontrées. L’IA peut accélérer la préparation et la communication du travail. L’interprétation et la validation restent sous la responsabilité du chercheur."
+        "Pour l’analyse, le script doit être exécuté et contrôlé. L’analyste reste responsable des unités, du traitement des valeurs manquantes, de la construction des variables et du choix du modèle. Une explication convaincante ne suffit pas à valider un coefficient.",
+        "Je garde donc une trace des décisions prises, du code utilisé et des limites rencontrées. L’IA peut accélérer la préparation et la communication du travail. L’interprétation et la validation restent sous la responsabilité de l’analyste."
       ],
       "paragraphs_en": [
         "I find AI useful for specific tasks: refining a question, organising a literature review or preparing a coding plan. It can also help clarify an explanation. The response depends on the context and documents it receives.",
         "When AI suggests a source, I treat it as a lead. I need to find the original document, check its authors and date, and read the passage that supports the argument. A reference that sounds plausible may be false.",
-        "For analysis, the script has to be run and checked. The researcher remains responsible for units, missing observations, variable construction and model choice. A convincing explanation is not enough to validate a coefficient.",
-        "I therefore keep a record of decisions, code and limitations. AI can speed up preparation and communication. The researcher remains responsible for interpretation and validation."
+        "For analysis, the script has to be run and checked. The analyst remains responsible for units, missing observations, variable construction and model choice. A convincing explanation is not enough to validate a coefficient.",
+        "I therefore keep a record of decisions, code and limitations. AI can speed up preparation and communication. The analyst remains responsible for interpretation and validation."
       ],
-      "source": "Brouillon éditorial à relire avant diffusion publique. Il ne présente ni étude empirique ni réalisation technique.",
-      "source_en": "An editorial draft to review before public release. It presents neither an empirical study nor a technical implementation."
+      "source": "Fiche méthode tirée de ma pratique. Elle ne présente ni étude empirique ni réalisation technique.",
+      "source_en": "A methods note based on my own practice. It presents neither an empirical study nor a technical implementation."
+    }
+  ],
+  "TOOLS": [
+    {
+      "group": "Analyse et économétrie",
+      "group_en": "Analysis and econometrics",
+      "items": [
+        "Stata",
+        "EViews",
+        "R",
+        "Excel"
+      ]
+    },
+    {
+      "group": "Collecte de données",
+      "group_en": "Data collection",
+      "items": [
+        "KoboCollect",
+        "ODK",
+        "Google Forms"
+      ]
+    },
+    {
+      "group": "Restitution et communication",
+      "group_en": "Reporting and communication",
+      "items": [
+        "Word",
+        "PowerPoint",
+        "Adobe",
+        "Figma"
+      ]
     }
   ]
 }
