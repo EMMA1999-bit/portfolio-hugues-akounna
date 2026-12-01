@@ -35,13 +35,12 @@
     }
     return next.pathname + next.search + next.hash;
   }
-  /* Initial state of the contact form from links such as ?profile=project&service=... */
-  function prefill(params, profiles, services, english) {
+  /* Initial state of the contact form from links such as ?profile=job or ?project=... */
+  function prefill(params, profiles, english) {
     const profile = profiles.includes(params.get('profile')) ? params.get('profile') : profiles[0];
-    const service = services.includes(params.get('service')) ? params.get('service') : '';
     const project = (params.get('project') || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 200);
     const message = project ? (english ? 'About: ' : 'Au sujet de : ') + project + '\n\n' : '';
-    return { profile, service, message };
+    return { profile, message };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { fold, matches, order, readState, writeState, prefill };
   if (typeof document === 'undefined') return;
@@ -156,10 +155,8 @@
   const form = document.querySelector('#contact-form');
   if (form) {
     const profiles = [...form.elements.profile.options].map(option => option.value);
-    const services = [...form.elements.service.options].map(option => option.value);
-    const start = prefill(new URLSearchParams(location.search), profiles, services, english);
+    const start = prefill(new URLSearchParams(location.search), profiles, english);
     form.elements.profile.value = start.profile;
-    form.elements.service.value = start.service;
     if (start.message) form.elements.message.value = start.message;
     const toggle = () => form.querySelectorAll('[data-show-for]').forEach(block => {
       const shown = block.dataset.showFor === form.elements.profile.value;

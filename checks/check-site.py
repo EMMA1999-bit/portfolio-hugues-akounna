@@ -28,7 +28,7 @@ class Page(HTMLParser):
         if tag == 'h1': self.h1 += 1
         if tag == 'meta' and a.get('name') == 'robots': self.robots = a.get('content')
         if tag == 'meta' and (a.get('property') or '').startswith('og:'): self.og.add(a['property'])
-        if tag == 'link' and a.get('rel') == 'alternate': self.alternates[a.get('hreflang')] = a.get('href')
+        if tag == 'link' and a.get('rel') == 'alternate' and a.get('hreflang'): self.alternates[a.get('hreflang')] = a.get('href')
         if tag == 'link' and a.get('rel') == 'canonical': self.canonical = a.get('href')
         if tag == 'a' and a.get('href'): self.links.append(a['href'])
         if tag in ('img', 'script') and a.get('src'): self.assets.append(a['src'])
@@ -47,7 +47,13 @@ def local(url):
 
 
 pages = {p: Page(p.read_text(encoding='utf-8')) for p in DIST.rglob('index.html')}
-expected = 2 * (1 + 1 + len(CONTENT['SERVICES']) + 1 + len(CONTENT['WORK']) + 1 + 1 + 1 + len(CONTENT['INSIGHTS']) + 1 + 1)
+def is_draft(path):
+    header = path.read_text(encoding='utf-8').split('---')[1]
+    return any(line.strip().lower() == 'draft: true' for line in header.splitlines())
+
+
+posts = {lang: [f for f in (ROOT / 'posts' / lang).glob('*.md') if not f.name.startswith('_') and not is_draft(f)] for lang in ('fr', 'en')}
+expected = 2 * (7 + len(CONTENT['PROJECTS'])) + len(posts['fr']) + len(posts['en'])
 assert len(pages) == expected, f'Expected {expected} pages, got {len(pages)}'
 link_count = 0
 for file, page in pages.items():
@@ -59,9 +65,9 @@ for file, page in pages.items():
     assert {'main', 'site-nav'} <= page.ids, rel
     assert page.canonical and page.canonical.startswith(CFG['origin']), rel
     assert {'og:title', 'og:description', 'og:image', 'og:url'} <= page.og, rel
-    for lang in ('fr', 'en', 'x-default'):
-        href = page.alternates.get(lang)
-        assert href and href.startswith(CFG['origin']) and local(href).exists(), (rel, lang, href)
+    assert page.alternates.get(expected_lang), (rel, 'missing own hreflang')
+    for lang, href in page.alternates.items():
+        assert href.startswith(CFG['origin']) and local(href).exists(), (rel, lang, href)
     assert local(page.canonical) == file, (rel, page.canonical)
     for asset in page.assets:
         assert (DIST / asset.lstrip('/')).is_file(), (rel, asset)
@@ -76,16 +82,19 @@ for file, page in pages.items():
     if file.parent.name == 'contact':
         assert len(page.forms) == 1 and page.forms[0].get('data-netlify') == 'true', rel
         names = {a.get('name') for t, a in page.controls}
-        assert {'form-name', 'bot-field', 'profile', 'name', 'email', 'service', 'message'} <= names, names
+        assert {'form-name', 'bot-field', 'profile', 'name', 'email', 'message'} <= names, names
         assert local(page.forms[0]['action']).exists(), rel
 
-for item in CONTENT['WORK'] + CONTENT['INSIGHTS'] + CONTENT['SERVICES']:
-    for key in ('title', 'summary'):
+for item in CONTENT['PROJECTS']:
+    for key in ('title', 'summary', 'kind', 'status'):
         assert item[key] and item[key + '_en'], item['slug']
-for key in ('EXPERIENCES', 'SURVEYS', 'EDUCATION'):
+for key in ('EXPERIENCES', 'SURVEYS', 'EDUCATION', 'SKILLS'):
     assert CONTENT[key], key
-for service in CONTENT['SERVICES']:
-    assert all(c in {w['slug'] for w in CONTENT['WORK']} for c in service['cases']), service['slug']
+slugs = {p['slug'] for p in CONTENT['PROJECTS']}
+assert all(c in slugs for e in CONTENT['EXPERIENCES'] for c in e['cases'])
+assert all(s['proof'] in slugs | {''} for g in CONTENT['SKILLS'] for s in g['items'])
+for lang in ('fr', 'en'):
+    assert (DIST / ('en/' if lang == 'en' else '') / 'blog/feed.xml').exists(), lang
 robots = (DIST / 'robots.txt').read_text()
 assert ('Disallow: /' in robots) != CFG.get('indexable', False)
 assert (DIST / 'sitemap.xml').exists() and (DIST / '_redirects').exists() and (DIST / '404.html').exists()
@@ -93,4 +102,4 @@ for line in (DIST / '_redirects').read_text().splitlines():
     if line and not line.startswith('#') and ' 301' in line:
         assert local(line.split()[1]).exists(), line
 assert (DIST / 'assets/site.js').read_bytes() == (ROOT / 'assets/site.js').read_bytes()
-print(f'PASS: {len(pages)} pages, {link_count} links, translations, canonical and hreflang, redirects, assets and contact form.')
+print(f'PASS: {len(pages)} pages ({len(posts["fr"])} FR and {len(posts["en"])} EN articles), {link_count} links, hreflang, redirects, feeds, assets and contact form.')
