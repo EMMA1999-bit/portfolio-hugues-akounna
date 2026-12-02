@@ -2,7 +2,7 @@
 title: Comment lire un indicateur avant de l’utiliser dans une décision
 date: 2026-10-14
 rubrique: donnees
-format: note
+format: article
 tags: Indicateurs, Méthode
 summary: Quatre vérifications me servent de point de départ : la couverture, la définition, la comparabilité et l’incertitude.
 translation: reading-indicators

@@ -13,7 +13,7 @@ Copiez-le dans posts/fr/ sous un nouveau nom, par exemple posts/fr/mon-article.m
 puis retirez la ligne « draft: true ».
 
 Rubriques possibles : econometrie, donnees, finance, developpement, agriculture, afrique.
-Formats possibles : note, tutoriel, exercice, analyse, lecture.
+Formats possibles : article, note (note analytique), lecture (lecture commentée), tutoriel.
 Pour une traduction anglaise, créez posts/en/my-article.md avec « original: mon-article »
 et ajoutez « translation: my-article » dans l'article français.
 

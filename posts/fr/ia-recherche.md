@@ -2,7 +2,7 @@
 title: Comment j’utilise l’IA dans un travail d’analyse
 date: 2026-10-14
 rubrique: donnees
-format: note
+format: article
 tags: IA, Méthode
 summary: L’IA peut aider à préparer un travail d’analyse. Les sources, le code et les résultats demandent ensuite une vérification.
 translation: ai-in-research

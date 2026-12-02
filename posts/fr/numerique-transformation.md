@@ -2,7 +2,7 @@
 title: Numérique et transformation structurelle : la question de mon mémoire sur la CEDEAO
 date: 2026-10-14
 rubrique: developpement
-format: analyse
+format: article
 tags: CEDEAO, Transformation structurelle, Numérique
 summary: Mon mémoire cherche à savoir si la diffusion des TIC s’accompagne de changements dans la production et les exportations.
 translation: digital-structural-change

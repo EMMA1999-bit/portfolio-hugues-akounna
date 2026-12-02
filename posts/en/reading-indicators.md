@@ -2,7 +2,7 @@
 title: How to read an indicator before using it in a decision
 date: 2026-10-14
 rubrique: donnees
-format: note
+format: article
 tags: Indicators, Method
 summary: I start with four checks: coverage, definition, comparability and uncertainty.
 original: donnees-politiques

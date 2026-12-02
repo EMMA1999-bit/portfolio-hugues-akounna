@@ -88,11 +88,11 @@ for file, page in pages.items():
 for item in CONTENT['PROJECTS']:
     for key in ('title', 'summary', 'kind', 'status'):
         assert item[key] and item[key + '_en'], item['slug']
-for key in ('EXPERIENCES', 'SURVEYS', 'EDUCATION', 'SKILLS'):
+for key in ('EDUCATION', 'ACTIVITIES', 'TOOLS', 'PROFILE'):
     assert CONTENT[key], key
 slugs = {p['slug'] for p in CONTENT['PROJECTS']}
-assert all(c in slugs for e in CONTENT['EXPERIENCES'] for c in e['cases'])
-assert all(s['proof'] in slugs | {''} for g in CONTENT['SKILLS'] for s in g['items'])
+assert all(e['work'] in slugs for e in CONTENT['EDUCATION'])
+assert all(len(item) == 2 and all(item) for g in CONTENT['ACTIVITIES'] for item in g['items'])
 for lang in ('fr', 'en'):
     assert (DIST / ('en/' if lang == 'en' else '') / 'blog/feed.xml').exists(), lang
 robots = (DIST / 'robots.txt').read_text()

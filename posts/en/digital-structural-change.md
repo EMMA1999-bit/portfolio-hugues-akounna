@@ -2,7 +2,7 @@
 title: Digital adoption and structural change: my ECOWAS thesis question
 date: 2026-10-14
 rubrique: developpement
-format: analyse
+format: article
 tags: ECOWAS, Structural transformation, Digital
 summary: My thesis asks whether wider ICT use is associated with changes in production and exports.
 original: numerique-transformation

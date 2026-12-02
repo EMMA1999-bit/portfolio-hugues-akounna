@@ -2,7 +2,7 @@
 title: How I use AI in analytical work
 date: 2026-10-14
 rubrique: donnees
-format: note
+format: article
 tags: AI, Method
 summary: AI can help prepare analytical work. Sources, code and findings then need to be checked.
 original: ia-recherche
